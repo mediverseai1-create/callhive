@@ -3,6 +3,7 @@ import { Shell } from "@/components/Shell";
 import { Hero } from "@/components/Hero";
 import { Lifecycle } from "@/components/Lifecycle";
 import { Faq } from "@/components/Faq";
+import { NAV, PLANS } from "@/lib/content";
 
 const logos = ["Your logo","Your logo","Your logo","Your logo","Your logo","Your logo"];
 const metrics = [["+25%", "Average deal size"], ["120%", "Low-performer attainment"], ["40%", "Faster ramp time"], ["+22%", "Team quotas"], ["+50%", "Book sizes"]];
@@ -88,6 +89,41 @@ export default function Home() {
                 <div className="mt-6 flex flex-wrap gap-2">{(tags as string[]).map((g) => <span key={g} className="chip">{g}</span>)}</div></div>
             ))}
           </div>
+        </div>
+      </section>
+
+
+      <section className="bg-ink py-24 text-white">
+        <div className="mx-auto grid max-w-[1290px] items-center gap-12 px-6 md:grid-cols-2 md:px-10">
+          <div className="relative grid min-h-[320px] place-items-center overflow-hidden rounded-3xl bg-gradient-to-br from-[#fb66ff] to-[#9c2fa3]">
+            <div className="floaty relative h-48 w-56 rounded-[48%_52%_40%_40%] bg-[#ffb0ff]"><i className="absolute left-14 top-20 h-6 w-6 rounded-full bg-black" /><i className="absolute left-32 top-20 h-6 w-6 rounded-full bg-black" /></div>
+          </div>
+          <div><div className="eyebrow text-pink">/ &nbsp; Meet Drone</div><h2 className="mt-4 text-5xl tracking-tight">The assistant that nudges you before you think to ask.</h2>
+            <p className="mt-5 max-w-md text-white/60">Drone watches your leads, calls and signals in the background, then hands you the one next move worth making, with a draft ready to go.</p>
+            <Link href="/platform/node" className="btn btn-pink mt-8">Meet Drone</Link></div>
+        </div>
+      </section>
+
+      <section className="bg-white py-24">
+        <div className="mx-auto max-w-[1290px] px-6 md:px-10">
+          <div className="eyebrow">/ &nbsp; The product suite</div><h2 className="mt-4 max-w-2xl text-5xl tracking-tight">Everything a revenue team runs on, in one hive</h2>
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {NAV.product.map((x) => <Link key={x.slug} href={`/platform/${x.slug}`} className="group rounded-3xl bg-mist p-7 transition hover:bg-panel"><span className="grid h-11 w-11 place-items-center rounded-xl bg-ink text-pink">◆</span><h3 className="mt-6 text-2xl">{x.name}</h3><p className="mt-1 text-ink/60">{x.blurb}</p><span className="mt-6 block text-ink/40 transition group-hover:translate-x-1 group-hover:text-pink">→</span></Link>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-mist py-24">
+        <div className="mx-auto max-w-[1290px] px-6 md:px-10">
+          <div className="grid gap-10 md:grid-cols-2"><div><div className="eyebrow">/ &nbsp; Trust and control</div><h2 className="mt-4 text-5xl tracking-tight">Agents that show their work and stay inside the lines</h2></div>
+            <div className="grid gap-4 sm:grid-cols-2">{[["Account isolation", "Every account's data is walled off with row-level security."], ["Calculated numbers", "Ratios and averages are computed, never guessed by a model."], ["Approval rules", "Decide what an agent may do alone."], ["Your data, exportable", "Download leads and signals as CSV any time."]].map(([t, d]) => <div key={t} className="rounded-2xl bg-white p-5"><h3 className="text-lg">{t}</h3><p className="mt-1 text-sm text-ink/60">{d}</p></div>)}</div></div>
+        </div>
+      </section>
+
+      <section className="bg-white py-24">
+        <div className="mx-auto max-w-[1290px] px-6 md:px-10">
+          <div className="flex flex-wrap items-end justify-between gap-4"><h2 className="text-5xl tracking-tight">Pricing that fits the team you have</h2><Link href="/pricing" className="btn btn-dark">See full pricing</Link></div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">{PLANS.map((p) => <div key={p.id} className="rounded-3xl bg-mist p-8"><div className="text-xl">{p.name}</div><div className="mt-3 text-5xl">${p.price}<span className="text-base text-ink/50">/mo</span></div><p className="mt-3 text-ink/60">{p.blurb}</p></div>)}</div>
         </div>
       </section>
 
