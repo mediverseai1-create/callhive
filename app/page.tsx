@@ -4,12 +4,12 @@ import { Hero } from "@/components/Hero";
 import { Lifecycle } from "@/components/Lifecycle";
 import { Faq } from "@/components/Faq";
 
-const logos = ["Northwind", "Lumen&Co", "Ardent", "Fieldstone", "Pivotal Labs", "Marlow", "Quillfish", "Brightside"];
+const logos = ["Your logo","Your logo","Your logo","Your logo","Your logo","Your logo"];
 const metrics = [["+25%", "Average deal size"], ["120%", "Low-performer attainment"], ["40%", "Faster ramp time"], ["+22%", "Team quotas"], ["+50%", "Book sizes"]];
 const stories = [
-  ["+31%", "Meetings", "Seeing a 31% jump in meetings was the moment it clicked. We retired two other tools the same quarter.", "Dana Whitfield", "Head of Sales Development"],
-  ["100%", "Reps at quota", "It gives the whole team a wider, smarter way to reach buyers. Leaders who skip this will fall behind.", "Marcus Oyelaran", "GTM Lead, Plotline"],
-  ["30%", "Faster ramp", "It lifted morale on our remote teams and delivered numbers we could take to the board.", "Priya Raman", "Senior Director, BDR"],
+  ["+31%", "Meetings", "Seeing a 31% jump in meetings was the moment it clicked. We retired two other tools the same quarter.", "Sample customer", "Sales Development"],
+  ["100%", "Reps at quota", "It gives the whole team a wider, smarter way to reach buyers. Leaders who skip this will fall behind.", "Sample customer", "GTM Lead"],
+  ["30%", "Faster ramp", "It lifted morale on our remote teams and delivered numbers we could take to the board.", "Sample customer", "Director, BDR"],
 ];
 const tech = [
   ["Execution", "Purpose-built infrastructure so calls connect, emails land and revenue work gets done at scale.", ["Dialer", "Deliverability", "Orchestration", "Guardrails"]],
@@ -22,7 +22,7 @@ export default function Home() {
     <Shell overlay>
       <Hero />
       <section className="bg-white py-24 text-center">
-        <h2 className="mx-auto max-w-3xl text-4xl tracking-tight md:text-5xl">The companies redefining software are redefining revenue with CallHive</h2>
+        <h2 className="mx-auto max-w-3xl text-4xl tracking-tight md:text-5xl">Built for the teams redefining revenue</h2>
         <div className="mx-auto mt-12 flex max-w-[1100px] flex-wrap justify-center gap-x-12 gap-y-6 px-6 text-2xl font-medium text-ink/35">{logos.map((l) => <span key={l}>{l}</span>)}</div>
       </section>
 
@@ -38,7 +38,7 @@ export default function Home() {
         <div className="mx-auto max-w-[1290px] px-6 md:px-10">
           <div className="eyebrow">/ &nbsp; Outcomes speak loudest</div>
           <h2 className="mt-4 max-w-2xl text-5xl tracking-tight">Agents that deliver. Numbers that prove it.</h2>
-          <p className="mt-3 text-ink/60">Customers rate CallHive the leader in AI-powered selling.</p>
+          <p className="mt-3 text-ink/60">Sample figures and quotes shown for layout. Replace with verified customer results before launch.</p>
           <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-ink/10 md:grid-cols-5">
             {metrics.map(([n, l]) => <div key={l} className="bg-white p-6"><div className="text-4xl tracking-tight">{n}</div><div className="mt-2 text-sm text-ink/60">{l}</div></div>)}
           </div>

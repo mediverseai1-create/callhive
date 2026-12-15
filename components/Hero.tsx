@@ -9,7 +9,7 @@ export function Hero() {
       </svg>
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
       <div className="relative mx-auto flex min-h-[100svh] max-w-[1290px] flex-col justify-end px-6 pb-16 md:px-10">
-        <div className="eyebrow rise mb-6 flex items-center gap-3"><span className="grid h-5 w-5 place-items-center rounded-full bg-white text-[10px] font-bold text-ink">G</span><span className="text-pink tracking-widest">★★★★★</span> 4.8 / 1,700+ REVIEWS</div>
+        <div className="eyebrow rise mb-6 text-pink">Revenue agent platform</div>
         <h1 className="rise max-w-3xl text-5xl leading-[1.02] tracking-tight md:text-7xl">Revenue infrastructure for reps and agents</h1>
         <p className="rise mt-6 max-w-xs text-lg text-white/70">Put revenue agents to work in every motion. Every lead worked, every deal moved, every account covered.</p>
         <Link href="/contact" className="btn btn-pink rise mt-8 w-fit !pr-2">Book a demo <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-ink">→</span></Link>
