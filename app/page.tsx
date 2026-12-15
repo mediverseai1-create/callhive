@@ -3,6 +3,8 @@ import { Shell } from "@/components/Shell";
 import { Hero } from "@/components/Hero";
 import { Lifecycle } from "@/components/Lifecycle";
 import { Faq } from "@/components/Faq";
+import { Reveal } from "@/components/Reveal";
+import { CountUp } from "@/components/CountUp";
 import { NAV, PLANS } from "@/lib/content";
 
 const logos = ["Your logo","Your logo","Your logo","Your logo","Your logo","Your logo"];
@@ -41,18 +43,18 @@ export default function Home() {
           <h2 className="mt-4 max-w-2xl text-5xl tracking-tight">Agents that deliver. Numbers that prove it.</h2>
           <p className="mt-3 text-ink/60">Sample figures and quotes shown for layout. Replace with verified customer results before launch.</p>
           <div className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-ink/10 md:grid-cols-5">
-            {metrics.map(([n, l]) => <div key={l} className="bg-white p-6"><div className="text-4xl tracking-tight">{n}</div><div className="mt-2 text-sm text-ink/60">{l}</div></div>)}
+            {metrics.map(([n, l]) => <div key={l} className="bg-white p-6"><div className="text-4xl tracking-tight"><CountUp value={n} /></div><div className="mt-2 text-sm text-ink/60">{l}</div></div>)}
           </div>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {stories.map(([n, l, q, who, role]) => (
-              <figure key={who} className="flex flex-col justify-between rounded-3xl bg-mist p-8">
+              <Reveal key={who} className="h-full"><figure className="flex h-full flex-col justify-between rounded-3xl bg-mist p-8">
                 <div><div className="text-5xl text-pink">{n}</div><div className="eyebrow mt-1 text-ink/60">{l}</div><blockquote className="mt-6 text-lg leading-snug">“{q}”</blockquote></div>
                 <figcaption className="eyebrow mt-8 text-ink/70">{who}<br />{role}</figcaption>
-              </figure>
+              </figure></Reveal>
             ))}
           </div>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
-            {[["25%", "Increase in meetings booked"], ["50%", "Increase in opportunities generated"], ["33%", "Of meetings come from signals"]].map(([n, l]) => <div key={l} className="rounded-3xl border border-ink/10 p-8"><div className="text-5xl">{n}</div><div className="eyebrow mt-2 text-ink/60">{l}</div></div>)}
+            {[["25%", "Increase in meetings booked"], ["50%", "Increase in opportunities generated"], ["33%", "Of meetings come from signals"]].map(([n, l]) => <div key={l} className="rounded-3xl border border-ink/10 p-8"><div className="text-5xl"><CountUp value={n} /></div><div className="eyebrow mt-2 text-ink/60">{l}</div></div>)}
           </div>
         </div>
       </section>
@@ -85,8 +87,8 @@ export default function Home() {
           <p className="mt-16 text-ink/60">The agent platform for modern GTM teams</p>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
             {tech.map(([t, d, tags]) => (
-              <div key={t as string} className="rounded-3xl bg-white p-8"><h3 className="text-3xl">{t as string}</h3><p className="mt-3 text-ink/65">{d as string}</p>
-                <div className="mt-6 flex flex-wrap gap-2">{(tags as string[]).map((g) => <span key={g} className="chip">{g}</span>)}</div></div>
+              <Reveal key={t as string} className="h-full"><div className="h-full rounded-3xl bg-white p-8"><h3 className="text-3xl">{t as string}</h3><p className="mt-3 text-ink/65">{d as string}</p>
+                <div className="mt-6 flex flex-wrap gap-2">{(tags as string[]).map((g) => <span key={g} className="chip">{g}</span>)}</div></div></Reveal>
             ))}
           </div>
         </div>

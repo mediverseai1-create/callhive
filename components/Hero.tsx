@@ -7,6 +7,7 @@ export function Hero() {
           <path key={i} d={`M${x} ${y-52}l45 26v52l-45 26-45-26v-52z`} stroke="#fb66ff" strokeWidth="2" fill={i%3===0?"#fb66ff33":"none"}/>
         ))}
       </svg>
+      <div className="absolute -right-24 top-10 h-[70%] w-[55%] rounded-full bg-[#d99a7a]/30 blur-3xl" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
       <div className="relative mx-auto flex min-h-[100svh] max-w-[1290px] flex-col justify-end px-6 pb-16 md:px-10">
         <div className="eyebrow rise mb-6 text-pink">Revenue agent platform</div>
