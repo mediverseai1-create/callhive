@@ -2,8 +2,8 @@ import { Shell } from "@/components/Shell";
 import { PageHero } from "@/components/PageHero";
 export const metadata = { title: "About | CallHive" };
 export default function About() {
-  return (<Shell><PageHero eyebrow="About" title="We build tools for people who sell for a living" lede="CallHive started from a simple frustration: reps spend most of their day on admin, not on buyers." />
-    <section className="bg-white py-24"><div className="mx-auto grid max-w-[1290px] gap-6 px-6 md:grid-cols-3 md:px-10">
-      {[["Reps first", "If a feature does not give a rep their time back, it does not ship."], ["Honest AI", "Agents show their work. Numbers are calculated, never invented."], ["Earned trust", "Customers keep control of their data and can export it any time."]].map(([t, d]) => <div key={t} className="rounded-3xl bg-mist p-8"><h3 className="text-2xl">{t}</h3><p className="mt-3 text-ink/65">{d}</p></div>)}
+  return (<Shell><PageHero eyebrow="About" title="We are building the AI operating layer for B2B revenue" lede="Revenue teams lose selling capacity to research, notes and guesswork. CallHive puts AI on that work so operators can focus on decisions and buyers." />
+    <section className="bg-white py-24"><div className="mx-auto grid max-w-[1290px] gap-6 px-6 md:grid-cols-3 lg:px-10">
+      {[["Outcomes first", "Every capability must improve revenue, speed, cost, risk or decision quality."], ["Accountable AI", "Recommendations state their reasoning. Ratios and averages are calculated in code."], ["Customer control", "Your team reviews every draft and can export its leads and signals at any time."]].map(([t, d]) => <div key={t} className="rounded-3xl bg-mist p-8"><h3 className="text-2xl">{t}</h3><p className="mt-3 text-ink/65">{d}</p></div>)}
     </div></section></Shell>);
 }

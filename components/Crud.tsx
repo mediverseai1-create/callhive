@@ -37,7 +37,7 @@ export function Crud({ table, cols, title, noun, exportName }: { table: string; 
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-4xl tracking-tight">{title}</h1>
-        <div className="flex flex-wrap gap-2"><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search…" className="field !w-48 !py-2" />
+        <div className="flex flex-wrap gap-2"><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className="field !w-48 !py-2" />
           <label className="btn btn-white cursor-pointer !py-2">Import CSV<input type="file" accept=".csv" hidden onChange={(e) => e.target.files?.[0] && importCsv(e.target.files[0])} /></label>
           <button onClick={exportCsv} className="btn btn-white !py-2">Export</button>
           <button onClick={() => setOpen(!open)} className="btn btn-pink !py-2">Add {noun}</button></div></div>
@@ -49,9 +49,9 @@ export function Crud({ table, cols, title, noun, exportName }: { table: string; 
         <button className="btn btn-dark w-fit">Save</button></form>}
       <div className="mt-6 overflow-x-auto rounded-2xl bg-white">
         <table className="w-full text-left text-sm"><thead className="eyebrow text-ink/50"><tr>{cols.filter((c) => c.table !== false).map((c) => <th key={c.key} className="p-4">{c.label}</th>)}<th /></tr></thead>
-          <tbody>{loading ? <tr><td className="p-6 text-ink/50">Loading…</td></tr> : shown.length === 0 ? <tr><td colSpan={9} className="p-6 text-ink/50">Nothing here yet. Add your first {noun}.</td></tr> :
+          <tbody>{loading ? <tr><td className="p-6 text-ink/50">Loading...</td></tr> : shown.length === 0 ? <tr><td colSpan={9} className="p-6 text-ink/50">Nothing here yet. Add your first {noun}.</td></tr> :
             shown.map((r) => <tr key={r.id} className="border-t border-ink/5">{cols.filter((c) => c.table !== false).map((c) => <td key={c.key} className="p-4">
-              {c.type === "select" ? <select className="rounded-lg bg-mist px-2 py-1" value={r[c.key]} onChange={(e) => patch(r.id, c.key, e.target.value)}>{c.options!.map((o) => <option key={o}>{o}</option>)}</select> : String(r[c.key] ?? "—")}</td>)}
+              {c.type === "select" ? <select className="rounded-lg bg-mist px-2 py-1" value={r[c.key]} onChange={(e) => patch(r.id, c.key, e.target.value)}>{c.options!.map((o) => <option key={o}>{o}</option>)}</select> : String(r[c.key] || "Not set")}</td>)}
               <td className="p-4 text-right"><button onClick={() => del(r.id)} className="text-ink/40 hover:text-red-600">Delete</button></td></tr>)}</tbody></table>
       </div>
     </div>

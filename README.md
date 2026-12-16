@@ -13,8 +13,8 @@ Set every variable from `.env.example` in the Hostinger dashboard.
 
 ## Payments
 Stripe payment links are used for checkout (`client_reference_id` = user id). Plans activate only via the signed webhook
-`POST /api/stripe/webhook` (event `checkout.session.completed`). Add that endpoint in Stripe and set `STRIPE_WEBHOOK_SECRET`.
-Plan is derived from amount: 4700/5700/9700 cents. Note: AI action counters reset on each confirmed payment; no automatic monthly renewal reset yet.
+`POST /api/stripe/webhook` (events `checkout.session.completed` and `customer.subscription.deleted`). Add that endpoint in Stripe and set `STRIPE_WEBHOOK_SECRET`.
+Plan is derived from amount: 4700 (Starter), 5700 (Plus), 9700 (Pro) cents. AI actions renew each calendar month.
 
-## Known gaps
-Dialer, direct CRM sync and file upload are not implemented; marketing stats/quotes are labelled sample content.
+## Supabase settings for production
+Authentication, URL Configuration: set Site URL to the live domain and allow `https://YOUR-DOMAIN/auth/callback`. Set `NEXT_PUBLIC_SITE_URL` to the same domain.

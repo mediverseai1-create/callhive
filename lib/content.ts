@@ -1,51 +1,56 @@
 export type Page = {
-  slug: string; group: "platform" | "product" | "solution";
-  name: string; blurb: string; headline: string; lede: string;
-  stat: [string, string]; points: { t: string; d: string }[]; flow: string[];
+  slug: string; name: string; blurb: string; headline: string; lede: string;
+  steps: { t: string; d: string }[]; points: { t: string; d: string }[]; faq: [string, string][];
 };
 
 export const PAGES: Page[] = [
-  { slug: "revenue-agent-platform", group: "platform", name: "Revenue Agent Platform", blurb: "Agents and reps on one platform", headline: "One hive for every revenue motion", lede: "Agents handle the repetitive work in the background while reps keep the conversations. Every record, signal and call lives in one shared workspace.", stat: ["3x", "more pipeline touched per rep"], points: [{ t: "Shared account memory", d: "Every call, email and signal rolls into a single timeline that agents and people both read from." }, { t: "Guardrails you control", d: "Set who an agent can contact, how often, and what needs a human sign-off before it goes out." }, { t: "Works beside your CRM", d: "Import leads by hand today, sync tomorrow. Nothing about your process has to be rebuilt." }], flow: ["Capture", "Enrich", "Decide", "Act", "Learn"] },
-  { slug: "node", group: "platform", name: "Drone", blurb: "Nudges you before you think to ask", headline: "An assistant that watches every deal for you", lede: "Drone reads your pipeline in the background and surfaces the next thing worth doing: a stalled thread, a silent champion, a renewal that is creeping up.", stat: ["10 hrs", "saved per rep each week"], points: [{ t: "Proactive nudges", d: "Short, specific prompts at the moment they matter instead of a dashboard you have to check." }, { t: "Drafts, not demands", d: "Every suggestion arrives with a ready draft you can edit, send or dismiss." }, { t: "Learns your style", d: "Edits you make teach the assistant how you actually sell." }], flow: ["Watch", "Notice", "Draft", "Nudge"] },
-  { slug: "outbound", group: "solution", name: "Outbound", blurb: "Reach the right buyers faster", headline: "Get through to the buyers who matter", lede: "Prioritised lists, researched openers and a dialer that skips the noise, so reps spend the day talking instead of preparing.", stat: ["4x", "meeting rate for pilot teams"], points: [{ t: "Researched openers", d: "Each lead gets a short brief and a first line grounded in real context." }, { t: "Multi-channel cadences", d: "Calls, email and social touches planned as one sequence." }, { t: "Call-first workflow", d: "Parallel dialing and local presence get more live conversations per hour." }], flow: ["List", "Research", "Sequence", "Dial", "Book"] },
-  { slug: "deal-management", group: "solution", name: "Deal Management", blurb: "Give every deal its best shot", headline: "No deal slips through quietly", lede: "Follow-ups, next steps and stakeholder maps are kept current automatically, so managers see risk early and reps stay on the next action.", stat: ["31%", "more meetings from follow-up"], points: [{ t: "Automatic recap", d: "Calls are summarised with decisions, owners and dates." }, { t: "Stakeholder map", d: "See who is engaged, who is missing and who changed jobs." }, { t: "Risk flags", d: "Deals going quiet are flagged with a suggested next move." }], flow: ["Record", "Summarise", "Assign", "Follow up"] },
-  { slug: "inbound", group: "solution", name: "Inbound", blurb: "Respond while intent is high", headline: "Speed to lead, without the scramble", lede: "Route, enrich and reply to inbound interest in minutes. The best accounts get a human first; the rest get a fast, useful answer.", stat: ["20%", "faster speed to lead"], points: [{ t: "Instant enrichment", d: "Form fills arrive with company and role context attached." }, { t: "Smart routing", d: "Hand the right lead to the right rep, round-robin or by territory." }, { t: "Fast first reply", d: "Agent-drafted responses go out under your rules." }], flow: ["Capture", "Enrich", "Route", "Reply"] },
-  { slug: "expansion", group: "solution", name: "Expansion", blurb: "Grow the accounts you already won", headline: "Find the next deal inside your base", lede: "Usage, hiring and org changes become expansion plays your team can act on before a competitor notices.", stat: ["25%", "higher average deal size"], points: [{ t: "Account signals", d: "Funding, hiring and leadership moves attached to each customer." }, { t: "Whitespace view", d: "See which teams and products are not yet covered." }, { t: "Renewal watch", d: "Early warning on accounts that are drifting." }], flow: ["Monitor", "Spot", "Plan", "Engage"] },
-  { slug: "dialer", group: "product", name: "Dialer", blurb: "Skip the noise, reach more prospects", headline: "A power dialer built for connect rate", lede: "Parallel lines, voicemail detection and local presence put reps in live conversations instead of ring tones.", stat: ["3x", "more connects per hour"], points: [{ t: "Parallel dialing", d: "Several lines at once; the first answer goes to the rep." }, { t: "Voicemail drop", d: "Leave a recorded message with one keystroke." }, { t: "Live call notes", d: "Notes and dispositions save straight to the lead." }], flow: ["Queue", "Dial", "Connect", "Log"] },
-  { slug: "sequencing", group: "product", name: "Sequencing", blurb: "Multi-channel outreach with AI", headline: "Sequences that sound like a person wrote them", lede: "Generate step-by-step outreach for each lead from what you know about them, review it, and launch.", stat: ["2x", "more email replies"], points: [{ t: "AI step writer", d: "Drafts built from the lead record and your offer." }, { t: "Channel mix", d: "Email, call and social tasks on one timeline." }, { t: "Stop on reply", d: "Sequences pause the moment someone responds." }], flow: ["Pick lead", "Generate", "Review", "Launch"] },
-  { slug: "signals", group: "product", name: "Signals & Enrichment", blurb: "The insight engine for your motion", headline: "Know who is ready before they raise a hand", lede: "Log buying signals against accounts, weigh them by strength and see which accounts deserve attention today.", stat: ["33%", "of meetings start from a signal"], points: [{ t: "Signal feed", d: "Track funding, hiring, tech changes and intent in one list." }, { t: "Strength scoring", d: "Rank accounts by combined signal weight." }, { t: "Warm paths", d: "Spot who on your team already knows the buyer." }], flow: ["Collect", "Score", "Rank", "Act"] },
-  { slug: "coaching", group: "product", name: "Coaching & Ramp", blurb: "Level up reps with AI coaching", headline: "Coach from real conversations", lede: "Every call is scored against what good looks like, with specific moments to replay and practise.", stat: ["50%", "faster ramp"], points: [{ t: "Call scorecards", d: "Objection handling, discovery depth and next steps graded." }, { t: "Moment library", d: "Share the best calls as examples." }, { t: "Practice mode", d: "Rehearse tough conversations before the real thing." }], flow: ["Record", "Score", "Review", "Practise"] },
-  { slug: "conversation-intelligence", group: "product", name: "Conversation Intelligence", blurb: "Call recording and scoring", headline: "Turn every call into searchable insight", lede: "Paste or upload a transcript and get a structured summary, talk ratio, objections and agreed next steps.", stat: ["90%", "less time on call notes"], points: [{ t: "Structured summary", d: "Decisions, objections and next steps in a fixed format." }, { t: "Talk ratio", d: "Measured directly from the transcript, not guessed." }, { t: "Searchable history", d: "Find any call by company, topic or objection." }], flow: ["Transcript", "Analyse", "Score", "Store"] },
+  { slug: "priorities", name: "Priorities", blurb: "AI ranks the deals to work next",
+    headline: "AI that decides where your team wins next",
+    lede: "CallHive analyzes leads, calls and account signals together, predicts which opportunities can advance and assigns a next action to each.",
+    steps: [{ t: "Unify", d: "Leads, call analyses and signals sit in one workspace." }, { t: "Analyze", d: "The model reads the evidence behind each open lead." }, { t: "Predict", d: "Each opportunity receives a likelihood estimate with its reasoning." }, { t: "Decide", d: "Operators get a ranked plan with one next action per deal." }],
+    points: [{ t: "Ranked execution", d: "Focus selling hours on the opportunities with the strongest evidence." }, { t: "Reasoning on show", d: "Every recommendation states why, so managers can challenge it." }, { t: "Grounded in your data", d: "The model is instructed to use only the records in your workspace." }],
+    faq: [["Is the likelihood figure guaranteed?", "No. It is an AI estimate built from workspace records and should inform judgment, not replace it."], ["When should teams run it?", "At the start of each day or before a pipeline review."]] },
+  { slug: "sequencing", name: "Sequencing", blurb: "AI writes multi-step outreach",
+    headline: "Automate researched outreach at pipeline scale",
+    lede: "CallHive turns each lead record and offer into a multi-step sequence across email, calls and social touches, ready for your team to review.",
+    steps: [{ t: "Select", d: "Choose a lead with context in its record." }, { t: "Position", d: "State the offer in one sentence." }, { t: "Generate", d: "The AI drafts a timed, multi-channel plan." }, { t: "Activate", d: "Review the steps, then mark the sequence active to track it." }],
+    points: [{ t: "Specific by design", d: "Drafts are built from the facts on the lead record." }, { t: "Channel strategy", d: "The AI sets timing and channel for every step." }, { t: "Operator control", d: "Nothing is sent automatically. Your team sends from its own tools." }],
+    faq: [["Does CallHive send the messages?", "No. It drafts and organizes sequences. Your team sends them."], ["What does each sequence cost?", "One AI action."]] },
+  { slug: "conversation-intelligence", name: "Conversation Intelligence", blurb: "AI analyzes every sales call",
+    headline: "Turn every sales call into decisions",
+    lede: "Add a transcript and CallHive returns a summary, objections, next steps and a quality score, alongside a talk ratio measured directly from the text.",
+    steps: [{ t: "Add", d: "Paste a transcript with Rep and Prospect labels." }, { t: "Measure", d: "Talk ratio is calculated from the words spoken." }, { t: "Analyze", d: "The AI extracts objections, commitments and risks." }, { t: "Act", d: "Next steps are stored against the lead." }],
+    points: [{ t: "Consistent records", d: "The same structure for every call, across every rep." }, { t: "Measured, not guessed", d: "Ratios and averages are computed by code." }, { t: "Lasting history", d: "Reopen any analysis when the deal moves." }],
+    faq: [["Which calls can be analyzed?", "Any call available as text, up to 30,000 characters."], ["Is call audio supported?", "Analysis works from text transcripts."]] },
+  { slug: "signals", name: "Signals", blurb: "Rank accounts by buying evidence",
+    headline: "Direct effort to the accounts that are moving",
+    lede: "Record funding, hiring and technology signals, weight each one, and let CallHive rank accounts and feed the evidence into AI Priorities.",
+    steps: [{ t: "Capture", d: "Log signals or import them from CSV." }, { t: "Weight", d: "Rate strength from 1 to 5." }, { t: "Rank", d: "Accounts are ordered by combined strength." }, { t: "Decide", d: "The AI factors signals into its recommendations." }],
+    points: [{ t: "One evidence base", d: "Signals from every source in a single list." }, { t: "Transparent ranking", d: "Account scores are a plain sum your team can audit." }, { t: "Portable data", d: "Export to CSV at any time." }],
+    faq: [["Where do signals come from?", "Your team records or imports them from the sources it already trusts."], ["How is ranking calculated?", "By adding signal strength for each account."]] },
+  { slug: "coaching", name: "Coaching", blurb: "AI scores calls and exposes patterns",
+    headline: "Raise win rates with evidence from real calls",
+    lede: "CallHive scores each analyzed call, tracks the trend and surfaces the improvement areas that repeat most often.",
+    steps: [{ t: "Score", d: "Each analysis produces a quality score." }, { t: "Trend", d: "Follow performance across recent calls." }, { t: "Pattern", d: "Recurring weaknesses are counted and ranked." }, { t: "Coach", d: "Managers target the behavior that costs deals." }],
+    points: [{ t: "Objective starting point", d: "Reviews begin with data instead of memory." }, { t: "Targeted coaching", d: "See which skills need work first." }, { t: "Visible progress", d: "Score trends show whether coaching is landing." }],
+    faq: [["Who decides the score?", "The AI rates each transcript and lists strengths and improvements. Averages are calculated."], ["How many calls appear in the trend?", "The 20 most recent analyses."]] },
 ];
 
-export const NAV = {
-  platform: PAGES.filter((p) => p.group === "platform"),
-  solution: PAGES.filter((p) => p.group === "solution"),
-  product: PAGES.filter((p) => p.group === "product"),
-};
-
-export const RESOURCES = [
-  { slug: "blog", name: "Blog", d: "Field notes on prospecting, pipeline and coaching.", items: ["Why connect rate beats dial volume", "Writing a first line that earns a second", "The five-minute pipeline review", "What a good discovery call sounds like"] },
-  { slug: "customer-stories", name: "Customer Stories", d: "How teams changed the way they sell.", items: ["A 12-person SDR team doubles meetings", "Ramping new hires in half the time", "Consolidating three tools into one", "Keeping remote reps in rhythm"] },
-  { slug: "guides", name: "Guides", d: "Playbooks you can run this week.", items: ["Cold calling opener playbook", "Building a signal-based territory plan", "Setting up your first sequence", "A manager's call-review checklist"] },
-  { slug: "events", name: "Events", d: "Live sessions and workshops.", items: ["Hive Live: Q1 outbound workshop", "Coaching roundtable for sales managers", "Signals masterclass", "Office hours with the product team"] },
-  { slug: "partners", name: "Partner Program", d: "Work with us to serve revenue teams.", items: ["Referral partners", "Agency partners", "Technology integrations", "Become a partner"] },
+export const FAQ: [string, string][] = [
+  ["What is CallHive?", "CallHive is an AI-native revenue platform for B2B teams. AI analyzes calls and pipeline data, predicts which deals can advance, decides the next action and drafts the outreach."],
+  ["Who is CallHive built for?", "B2B sales, revenue operations and leadership teams that need consistent execution across every account."],
+  ["How does CallHive work with an existing CRM?", "Teams import leads and signals by CSV and export them at any time."],
+  ["How is AI usage measured?", "Each sequence, call analysis or priority plan uses one AI action. Allowances renew every calendar month."],
+  ["How do teams get started?", "Create an account, add leads and generate the first priority plan. The free tier includes 5 AI actions a month."],
 ];
 
-export const FAQ = [
-  ["What is CallHive?", "CallHive is a revenue platform where AI agents and reps share one workspace for prospecting, dialing, sequencing, deal follow-up, expansion and coaching."],
-  ["Who is it built for?", "SDR and BDR teams, account executives, customer success and the managers who lead them, from small teams to large sales floors."],
-  ["Does it work with my sales stack?", "You can import leads by CSV and paste in calls today. Direct CRM sync is on the roadmap and your data stays exportable at any time."],
-  ["What results do teams see?", "Pilot teams report more connects per hour, faster follow-up and shorter ramp. Results depend on your motion, so we measure them against your own baseline."],
-  ["How do I get started?", "Create an account, add a few leads, run an AI sequence and analyse a call. Upgrade when you need higher AI limits."],
-  ["How is the dialer different?", "It focuses on connect rate: parallel lines, voicemail detection and local presence, with notes and outcomes saved to the lead automatically."],
-];
-
+const features = ["AI Priorities", "AI Sequencing", "Conversation Intelligence", "Signals and Coaching", "CSV import and export"];
 export const PLANS = [
-  { id: "starter", name: "Starter", price: 47, credits: 100, blurb: "For solo reps getting organised.", features: ["Up to 500 leads", "100 AI actions per month", "Sequence builder", "Call analysis", "Email support"], link: process.env.NEXT_PUBLIC_PAYMENT_LINK_STARTER ?? "https://buy.stripe.com/test_bJe9AT7cYdBH3Fx5NE2Ji00" },
-  { id: "growth", name: "Growth", price: 57, credits: 400, blurb: "For small teams ready to scale.", features: ["Unlimited leads", "400 AI actions per month", "Signal scoring", "Coaching scorecards", "Priority support"], link: process.env.NEXT_PUBLIC_PAYMENT_LINK_GROWTH ?? "https://buy.stripe.com/test_aFa8wP7cYdBHgsjgsi2Ji01", popular: true },
-  { id: "scale", name: "Scale", price: 97, credits: 1500, blurb: "For teams running every motion.", features: ["Everything in Growth", "1,500 AI actions per month", "Advanced reporting", "Custom guardrails", "Onboarding call"], link: process.env.NEXT_PUBLIC_PAYMENT_LINK_SCALE ?? "https://buy.stripe.com/test_3cIeVdgNyeFL2Bt4JA2Ji02" },
+  { id: "starter", name: "Starter", price: 47, credits: 100, blurb: "For a focused outbound motion.", features: ["100 AI actions per month", ...features], link: process.env.NEXT_PUBLIC_PAYMENT_LINK_STARTER ?? "https://buy.stripe.com/test_bJe9AT7cYdBH3Fx5NE2Ji00" },
+  { id: "growth", name: "Plus", price: 57, credits: 400, blurb: "For revenue teams increasing pipeline.", features: ["400 AI actions per month", ...features], link: process.env.NEXT_PUBLIC_PAYMENT_LINK_GROWTH ?? "https://buy.stripe.com/test_aFa8wP7cYdBHgsjgsi2Ji01", popular: true },
+  { id: "scale", name: "Pro", price: 97, credits: 1500, blurb: "For high-volume revenue operations.", features: ["1,500 AI actions per month", ...features], link: process.env.NEXT_PUBLIC_PAYMENT_LINK_SCALE ?? "https://buy.stripe.com/test_3cIeVdgNyeFL2Bt4JA2Ji02" },
 ] as const;
 export const FREE_CREDITS = 5;
+export const planName = (id: string) => PLANS.find((p) => p.id === id)?.name ?? "Free";
 export const CREDITS: Record<string, number> = { free: FREE_CREDITS, starter: 100, growth: 400, scale: 1500 };
 export const AMOUNT_TO_PLAN: Record<number, string> = { 4700: "starter", 5700: "growth", 9700: "scale" };

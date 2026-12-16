@@ -6,8 +6,8 @@ const grotesk = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-grotesk" 
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "CallHive | Revenue agents for reps and teams",
-  description: "CallHive puts AI agents and a power dialer to work across prospecting, deals, expansion and coaching.",
+  title: "CallHive | AI revenue platform for B2B teams",
+  description: "CallHive is an AI-native B2B platform that analyzes calls, predicts deal movement, decides next actions and automates outreach.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

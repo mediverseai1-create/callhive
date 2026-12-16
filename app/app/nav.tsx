@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/client";
 
-const items = [["Overview", "/app"], ["Leads", "/app/leads"], ["Calls", "/app/calls"], ["Sequences", "/app/sequences"], ["Signals", "/app/signals"], ["Coaching", "/app/coaching"], ["Billing", "/app/billing"], ["Settings", "/app/settings"]];
+const items = [["Overview", "/app"], ["Priorities", "/app/priorities"], ["Leads", "/app/leads"], ["Calls", "/app/calls"], ["Sequences", "/app/sequences"], ["Signals", "/app/signals"], ["Coaching", "/app/coaching"], ["Billing", "/app/billing"], ["Settings", "/app/settings"]];
 export function Nav({ row = false }: { row?: boolean }) {
   const path = usePathname();
   return (
@@ -17,5 +17,5 @@ export function Nav({ row = false }: { row?: boolean }) {
 }
 export function SignOut() {
   const r = useRouter();
-  return <button className="mt-2 text-left text-xs text-white/60 hover:text-white" onClick={async () => { await supabaseBrowser().auth.signOut(); r.push("/"); r.refresh(); }}>Sign out</button>;
+  return <button className="mt-2 text-left text-xs text-white/60 hover:text-white" onClick={async () => { await supabaseBrowser().auth.signOut(); r.push("/"); r.refresh(); }}>Log out</button>;
 }

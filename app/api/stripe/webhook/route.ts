@@ -22,7 +22,21 @@ export async function POST(req: Request) {
     if (uid && plan) {
       const db = supabaseAdmin();
       const { error } = await db.from("payments").insert({ user_id: uid, stripe_session_id: s.id, amount_total: s.amount_total, plan });
-      if (!error) await db.from("profiles").update({ plan, ai_credits_used: 0 }).eq("id", uid);
+      if (!error) {
+        await db.from("profiles").update({ plan, ai_credits_used: 0 }).eq("id", uid);
+        if (s.customer) await db.auth.admin.updateUserById(uid, { app_metadata: { stripe_customer: s.customer } });
+      }
+    }
+  }
+  // Cancelled subscriptions return the account to the free tier.
+  if (event.type === "customer.subscription.deleted") {
+    const db = supabaseAdmin();
+    for (let page = 1; ; page++) {
+      const { data, error } = await db.auth.admin.listUsers({ page, perPage: 200 });
+      if (error) return NextResponse.json({ error: "Lookup failed" }, { status: 500 });
+      const user = data.users.find((u) => u.app_metadata?.stripe_customer === event.data.object.customer);
+      if (user) await db.from("profiles").update({ plan: "free" }).eq("id", user.id);
+      if (user || data.users.length < 200) break;
     }
   }
   return NextResponse.json({ received: true });
