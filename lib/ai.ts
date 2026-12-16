@@ -1,10 +1,20 @@
 import { GoogleGenAI } from "@google/genai";
 
+const FALLBACK = "gemini-3.5-flash-lite";
+
 export async function askJson<T>(prompt: string): Promise<T> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error("AI is not configured (GEMINI_API_KEY missing).");
   const ai = new GoogleGenAI({ apiKey: key });
-  const res = await ai.models.generateContent({ model: process.env.GEMINI_MODEL ?? "gemini-2.5-flash", contents: prompt, config: { responseMimeType: "application/json", temperature: 0.4 } });
+  const request = (model: string) => ai.models.generateContent({ model, contents: prompt, config: { responseMimeType: "application/json", temperature: 0.4 } });
+  const primary = process.env.GEMINI_MODEL || FALLBACK;
+  let res;
+  try { res = await request(primary); }
+  catch (e) {
+    console.error("Gemini request failed", e);
+    // Retry once on the lightweight model (covers overload and retired model names).
+    try { res = await request(FALLBACK); } catch (e2) { console.error("Gemini retry failed", e2); throw new Error("The AI service is unavailable right now. Please try again shortly."); }
+  }
   const text = res.text ?? "";
   try { return JSON.parse(text) as T; } catch { throw new Error("The AI returned an unreadable response. Please retry."); }
 }

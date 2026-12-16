@@ -9,6 +9,8 @@ const cols: [string, [string, string][]][] = [
 export function Footer() {
   return (
     <footer className="bg-[#0b0b0b] text-white">
+      <div className="h-12 rounded-b-[48px] bg-white" aria-hidden />
+      <div className="h-24 bg-[radial-gradient(60%_100%_at_50%_0%,#5a1420_0%,transparent_100%)]" aria-hidden />
       <div className="mx-auto grid max-w-[1290px] gap-12 px-6 py-20 md:grid-cols-[1.3fr_1fr_1fr_1fr] md:px-10">
         <div><Logo /><p className="mt-5 max-w-xs text-2xl leading-tight text-white/90">Revenue agents that keep the hive humming.</p></div>
         {cols.map(([t, links]) => (

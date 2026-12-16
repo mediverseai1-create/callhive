@@ -3,7 +3,7 @@
 Next.js 16 (webpack build) + Supabase + Gemini. Hosting: Hostinger Node.js Web App.
 
 ## Setup
-1. Create a Supabase project, run `supabase/schema.sql` in the SQL editor.
+1. Create a Supabase project, run `supabase/schema.sql` in the SQL editor (existing installs: run `supabase/grants.sql`).
 2. Copy `.env.example` to `.env.local` and fill values.
 3. `npm install && npm run dev`
 

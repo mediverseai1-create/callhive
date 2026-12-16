@@ -26,7 +26,7 @@ export default function Home() {
       <Hero />
       <section className="bg-white py-24 text-center">
         <h2 className="mx-auto max-w-3xl text-4xl tracking-tight md:text-5xl">Built for the teams redefining revenue</h2>
-        <div className="mx-auto mt-12 flex max-w-[1100px] flex-wrap justify-center gap-x-12 gap-y-6 px-6 text-2xl font-medium text-ink/35">{logos.map((l) => <span key={l}>{l}</span>)}</div>
+        <div className="marquee-mask mx-auto mt-12 max-w-[1200px]"><div className="marquee flex gap-20 pr-20 text-2xl font-medium text-ink/35">{[...logos, ...logos].map((l, i) => <span key={i} className="whitespace-nowrap">◆ {l}</span>)}</div></div>
       </section>
 
       <section className="bg-mist py-24">
